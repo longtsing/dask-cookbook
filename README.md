@@ -1,96 +1,85 @@
-# Dask Cookbook
+# Dask 并行计算教程
 
 [![nightly-build](https://github.com/ProjectPythia/dask-cookbook/actions/workflows/nightly-build.yaml/badge.svg)](https://github.com/ProjectPythia/dask-cookbook/actions/workflows/nightly-build.yaml)
 [![Binder](https://binder.projectpythia.org/badge_logo.svg)](https://binder.projectpythia.org/v2/gh/ProjectPythia/dask-cookbook/main?labpath=notebooks)
 [![DOI](https://zenodo.org/badge/610934658.svg)](https://zenodo.org/badge/latestdoi/610934658)
 
-This Project Pythia Cookbook provides a comprehensive guide to understanding the basic concepts and collections of Dask as well as its integration with Xarray.
-Dask is a parallel computing library that allows you to scale your computations to multiple cores or even clusters, while Xarray is a library that enables working with labelled multi-dimensional arrays, with a focus on working with netCDF datasets.
+> **译者的话**
+>
+> 本仓库是 [Project Pythia / dask-cookbook](https://github.com/ProjectPythia/dask-cookbook) 的中文翻译版。原项目由 [Pythia](https://projectpythia.org/) 社区维护，是一套面向地球科学与大数据领域的 Python 实战教程。
+>
+> 翻译的目标是让国内的气象、地球科学、大数据领域的同学和研究者能够更方便地学习和使用 Dask 并行计算工具。教程中涉及的技术术语尽量保留英文原文，以方便与原始文档和代码对照。代码部分保持不变，仅对 Markdown 文本和注释进行了翻译。
+>
+> 本翻译基于 LLM 自动翻译 + 人工校对完成，如有不当之处欢迎提 Issue 或 PR。
+>
+> —— [longtsing](https://github.com/longtsing)
 
-## Motivation
+---
 
-The motivation behind this repository is to provide a clear and concise resource for anyone looking to learn about the basic concepts of Dask and its integration with Xarray. By providing step-by-step tutorials, we hope to make it easy for users to understand the fundamental concepts of parallel computing and distributed data processing, as well as how to apply them in practice using Dask and Dask+Xarray.
+## 关于本教程
 
-## Authors
+本教程提供了关于理解 Dask 基本概念和集合及其与 Xarray 集成的全面指南。Dask 是一个并行计算库，允许你将计算扩展到多个核心甚至集群，而 Xarray 是一个库，支持处理带标签的多维数组，专注于处理 netCDF 数据集。
 
-[Negin Sobhani](https://github.com/negin513), [Brian Vanderwende](https://github.com/vanderwb), [Deepak Cherian](https://github.com/dcherian), and [Ben Kirk](https://github.com/benkirk)
+### 学习动机
 
-### Contributors
+本仓库的动机是为任何希望学习 Dask 基本概念及其与 Xarray 集成的人提供一个清晰、简洁的资源。通过提供分步教程，帮助用户轻松理解并行计算和分布式数据处理的基本概念，以及如何使用 Dask 和 Dask+Xarray 在实践中应用这些概念。
 
-<a href="https://github.com/NCAR/dask-tutorial/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=NCAR/dask-tutorial" />
-</a>
-<a href="https://github.com/benkirk/demo_containers/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=benkirk/demo_containers" />
-</a>
+## 原作者
+
+Negin Sobhani, Brian Vanderwende, Deepak Cherian, Ben Kirk
+
+### 贡献者
+
 <a href="https://github.com/ProjectPythia/dask-cookbook/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=ProjectPythia/dask-cookbook" />
 </a>
 
-## Note on Content Origin
+## 教程结构
 
-This cookbook is derived from the extensive material used in the NCAR tutorial, ["Using Dask on HPC systems"](https://github.com/NCAR/dask-tutorial.git), which was held in February 2023. The NCAR tutorial series also includes an in-depth exploration and practical use cases of Dask on HPC systems and best practices for Dask on HPC. For the complete set of NCAR tutorial materials, including these additional insights
-on Dask on HPC, please refer to the main NCAR tutorial content available [here](https://ncar.github.io/dask-tutorial/).
+### 基础概念
 
-## Structure
+介绍 Dask 基本概念，包括 Dask arrays 和 Dask dataframes，以及它们与 NumPy 和 Pandas 中对应结构之间的关键差异。
 
-In the first chapter of this cookbook, we provide step-by-step tutorials on the basic concepts of Dask, including Dask arrays and Dask dataframes, which are powerful tools for parallel computing and distributed data processing. We explain the key differences between these Dask data structures and their counterparts in NumPy and Pandas.
+### 高级主题
 
-In the second chapter of the repository, we move on to more advanced topics, such as distributed computing and Dask+Xarray integration. We provide examples of how to use Dask+Xarray to efficiently work with large, labelled multi-dimensional datasets.
-Finally, we will discuss some best practices regarding Dask+Xarray.
+介绍分布式计算和 Dask+Xarray 集成，提供如何使用 Dask+Xarray 高效处理大型、带标签的多维数据集的示例，以及最佳实践。
 
-## Running the Notebooks
+## 如何运行
 
-You can either run the notebook using [Binder](https://binder.projectpythia.org/) or on your local machine.
+### 方式一：在线运行（推荐新手）
 
-### Running on Binder
+最简单的方式是通过 Binder 直接在浏览器中运行，无需安装任何软件：
 
-The simplest way to interact with a Jupyter Notebook is through
-[Binder](https://binder.projectpythia.org/), which enables the execution of a
-[Jupyter Book](https://jupyterbook.org) in the cloud. The details of how this works are not
-important for now. All you need to know is how to launch a Pythia
-Cookbooks chapter via Binder. Simply navigate your mouse to
-the top right corner of the book chapter you are viewing and click
-on the rocket ship icon, (see figure below), and be sure to select
-“launch Binder”. After a moment you should be presented with a
-notebook that you can interact with. I.e. you’ll be able to execute
-and even change the example programs. You’ll see that the code cells
-have no output at first, until you execute them by pressing
-{kbd}`Shift`\+{kbd}`Enter`. Complete details on how to interact with
-a live Jupyter notebook are described in [Getting Started with
-Jupyter](https://foundations.projectpythia.org/foundations/getting-started-jupyter).
+1. 打开你感兴趣的 Notebook 页面
+2. 点击页面右上角的 🚀 火箭图标
+3. 选择 **"launch Binder"**
+4. 等待环境加载完成后即可交互
 
-### Running on Your Own Machine
+> 如果你不熟悉 Jupyter Notebook 的操作，可以参考 [Jupyter 入门指南](https://foundations.projectpythia.org/foundations/getting-started-jupyter)。
 
-If you are interested in running this material locally on your computer, you will need to follow this workflow:
+### 方式二：本地运行
 
-1. Clone the `https://github.com/ProjectPythia/dask-cookbook` repository:
+如果你想在本地机器上运行，请按以下步骤操作：
+
+1. 克隆仓库
 
    ```bash
-    git clone https://github.com/ProjectPythia/dask-cookbook.git
-   ```
-
-1. Move into the `dask-cookbook` directory
-
-   ```bash
+   git clone https://github.com/ProjectPythia/dask-cookbook.git
    cd dask-cookbook
    ```
 
-1. Create and activate your conda environment from the `environment.yml` file
+2. 创建并激活 conda 环境
 
    ```bash
    conda env create -f environment.yml
    conda activate dask-cookbook
    ```
 
-1. Move into the `notebooks` directory and start up Jupyterlab
+3. 启动 JupyterLab
 
    ```bash
    cd notebooks/
    jupyter lab
    ```
 
-### Acknowledgments
-
-- NCAR CISL/CSG Team
-- ESDS Initiative
+首次运行建议先浏览 [Pythia Foundations](https://foundations.projectpythia.org) 中的 Python 和 Jupyter 基础内容。
